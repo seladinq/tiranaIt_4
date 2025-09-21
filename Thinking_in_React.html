@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thinking_in_React</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- highlight.js CSS -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css"
+  />
+  <style>
+    body {
+      transition: background-color 0.3s, color 0.3s;
+      background-color: #fff;
+      font-family: Arial, sans-serif;
+    }
+    body.dark-mode {
+      background-color: #4b4848;
+      color: #e0e0e0;
+    }
+    body.dark-mode pre,
+    body.dark-mode code {
+      background-color: #4b4848 !important;
+      color: #e0e0e0 !important;
+    }
+    .announcement-bar {
+      background-color: #f5f7f8;
+      font-size: 14px;
+      height: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 400;
+    }
+    .announcement-bar a {
+      color: #087ea4;
+      font-weight: 500;
+      text-decoration: none;
+      margin-left: 4px;
+    }
+    .announcement-bar a:hover {
+      text-decoration: underline;
+    }
+    .topbar {
+      background-color: #fff;
+      border-bottom: 1px solid #ddd;
+      height: 52px;
+      position: sticky;
+      top: 0;
+      z-index: 1200;
+    }
+    .topbar .logo img {
+      height: 50px;
+    }
+    /* Custom styles to override Bootstrap scrollbar */
+    nav {
+      height: calc(100vh - 92px);
+      overflow-y: auto;
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+    }
+    aside {
+      height: calc(100vh - 92px);
+      overflow-y: auto;
+      padding-top: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-left: 1px solid #e0e0e0;
+    }
+    pre {
+      border-radius: 12px;
+      overflow-x: auto;
+      font-size: 14px;
+      line-height: 1.5;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      background-color: #fff !important;
+    }
+    /* Dark Mode Icon Button */
+    #dark-mode-toggle {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+    /* Active Nav Link Custom */
+    .nav-link.active,
+    summary.nav-active {
+      background-color: #bbe0f1 !important;
+      color: #087ea4 !important;
+      border-radius: 0.375rem;
+    }
+    /* Aside sidebar */
+    aside h3 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #6c757d;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      padding-left: 12px;
+    }
+    aside ul {
+      padding-left: 0;
+      list-style: none;
+    }
+    aside ul li a {
+      padding: 6px 12px;
+      text-decoration: none;
+      color: #555;
+      border-left: 3px solid transparent;
+      display: block;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      transition: all 0.2s ease-in-out;
+    }
+    aside ul li a:hover {
+      background-color: #f0f3f5;
+      color: #000;
+    }
+    aside ul li a.active {
+      color: #0d6efd;
+      font-weight: 600;
+      border-left: 3px solid #0d6efd;
+      background-color: #e7f1ff;
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement-bar">
+    <span>Join us for React Conf on Oct 7-8.</span>
+    <a href="https://conf.react.dev/" target="_blank">Learn more.</a>
+  </div>
+
+  <header class="topbar d-flex align-items-center justify-content-between px-3">
+    <div class="d-flex align-items-center gap-2">
+      <img
+        src="https://www.logo.wine/a/logo/React_(web_framework)/React_(web_framework)-Logo.wine.svg"
+        alt="React Logo"
+        height="50"
+      />
+      <figcaption class="m-0">
+        React <code>v19.1</code>
+      </figcaption>
+    </div>
+
+    <button class="btn btn-outline-secondary d-flex align-items-center gap-2 flex-grow-1 mx-3" style="max-width: 400px;">
+      <span>🔍</span>
+      <span>Search</span>
+      <kbd class="ms-auto">Ctrl K</kbd>
+    </button>
+
+    <nav class="d-flex gap-2 flex-grow-0">
+      <a href="#" class="nav-link px-3">Learn</a>
+      <a href="#" class="nav-link px-3">Reference</a>
+      <a href="#" class="nav-link px-3">Community</a>
+      <a href="#" class="nav-link px-3">Blog</a>
+    </nav>
+
+    <div class="d-flex gap-2">
+      <button id="dark-mode-toggle" aria-label="Toggle Dark Mode">🌙</button>
+      <button class="btn btn-link p-0" onclick="toggleLanguage()" aria-label="Change Language">
+        🌐
+      </button>
+      <button
+        class="btn btn-link p-0"
+        onclick="window.open('https://github.com/facebook/react/releases', '_blank')"
+        aria-label="GitHub"
+      >
+        <img
+          src="https://github.githubassets.com/assets/GitHub-Mark-ea2971cee799.png"
+          alt="GitHub"
+          height="24"
+          width="24"
+        />
+      </button>
+    </div>
+  </header>
+
+  <div class="container-fluid px-0">
+    <div class="row gx-3">
+      <nav
+        class="col-md-3 border-end bg-light"
+        aria-label="Sidebar Navigation"
+      >
+        <input
+          type="text"
+          id="menuSearch"
+          class="form-control mb-3"
+          placeholder="Search..."
+          onkeyup="filterMenu()"
+          aria-label="Search menu"
+        />
+
+        <div class="text-uppercase fw-semibold text-secondary small mb-2">Get Started</div>
+
+        <div class="accordion" id="accordionGetStarted">
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingQuickStart">
+              <button
+                class="accordion-button"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseQuickStart"
+                aria-expanded="true"
+                aria-controls="collapseQuickStart"
+              >
+                Quick Start
+              </button>
+            </h2>
+            <div
+              id="collapseQuickStart"
+              class="accordion-collapse collapse show"
+              aria-labelledby="headingQuickStart"
+              data-bs-parent="#accordionGetStarted"
+            >
+              <div class="accordion-body p-0">
+                <ul class="list-unstyled ps-3 mb-0">
+                  <li><a href="file:///home/tiranait4/Documents/REACT_DEV/Tutorial-Tic-Tac-Toe.html" class="d-block py-1">Tutorial: Tic-Tac-Toe</a></li>
+                  <li><a href="/home/tiranait4/Documents/REACT_DEV/Thinking_in_React.html" class="d-block py-1">Thinking in React</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingInstallation">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseInstallation"
+                aria-expanded="false"
+                aria-controls="collapseInstallation"
+              >
+                Installation
+              </button>
+            </h2>
+            <div
+              id="collapseInstallation"
+              class="accordion-collapse collapse"
+              aria-labelledby="headingInstallation"
+              data-bs-parent="#accordionGetStarted"
+            >
+              <div class="accordion-body p-0">
+                <ul class="list-unstyled ps-3 mb-0">
+                  <li><a href="#" class="d-block py-1">Creating a React App</a></li>
+                  <li><a href="#" class="d-block py-1">Build a React App from Scratch</a></li>
+                  <li><a href="#" class="d-block py-1">Add React to an Existing Project</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingSetup">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseSetup"
+                aria-expanded="false"
+                aria-controls="collapseSetup"
+              >
+                Setup
+              </button>
+            </h2>
+            <div
+              id="collapseSetup"
+              class="accordion-collapse collapse"
+              aria-labelledby="headingSetup"
+              data-bs-parent="#accordionGetStarted"
+            >
+              <div class="accordion-body p-0">
+                <ul class="list-unstyled ps-3 mb-0">
+                  <li><a href="#" class="d-block py-1">Editor Setup</a></li>
+                  <li><a href="#" class="d-block py-1">Using TypeScript</a></li>
+                  <li><a href="#" class="d-block py-1">React Developer Tools</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingCompiler">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseCompiler"
+                aria-expanded="false"
+                aria-controls="collapseCompiler"
+              >
+                React Compiler
+              </button>
+            </h2>
+            <div
+              id="collapseCompiler"
+              class="accordion-collapse collapse"
+              aria-labelledby="headingCompiler"
+              data-bs-parent="#accordionGetStarted"
+            >
+              <div class="accordion-body p-0">
+                <ul class="list-unstyled ps-3 mb-0">
+                  <li><a href="#" class="d-block py-1">Introduction</a></li>
+                  <li><a href="#" class="d-block py-1">Installation</a></li>
+                  <li><a href="#" class="d-block py-1">Incremental Adoption</a></li>
+                  <li><a href="#" class="d-block py-1">Debugging and Troubleshooting</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr />
+
+        <div class="text-uppercase fw-semibold text-secondary small mb-2">Learn React</div>
+
+        <div class="accordion" id="accordionLearnReact">
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingDescribingUI">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseDescribingUI"
+                aria-expanded="false"
+                aria-controls="collapseDescribingUI"
+              >
+                Describing the UI
+              </button>
+            </h2>
+            <div
+              id="collapseDescribingUI"
+              class="accordion-collapse collapse"
+              aria-labelledby="headingDescribingUI"
+              data-bs-parent="#accordionLearnReact"
+            >
+              <div class="accordion-body p-0">
+                <ul class="list-unstyled ps-3 mb-0">
+                  <li><a href="#" class="d-block py-1">Your First Component</a></li>
+                  <li><a href="#" class="d-block py-1">Importing and Exporting Components</a></li>
+                  <li><a href="#" class="d-block py-1">Writing Markup with JSX</a></li>
+                  <li><a href="#" class="d-block py-1">JavaScript in JSX with Curly Braces</a></li>
+                  <li><a href="#" class="d-block py-1">Passing Props to a Component</a></li>
+                  <li><a href="#" class="d-block py-1">Conditional Rendering</a></li>
+                  <li><a href="#" class="d-block py-1">Rendering Lists</a></li>
+                  <li><a href="#" class="d-block py-1">Keeping Components Pure</a></li>
+                  <li><a href="#" class="d-block py-1">Your UI as a Tree</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingAddingInteractivity">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseAddingInteractivity"
+                aria-expanded="false"
+                aria-controls="collapseAddingInteractivity"
+              >
+                Adding Interactivity
+              </button>
+            </h2>
+            <div
+              id="collapseAddingInteractivity"
+              class="accordion-collapse collapse"
+              aria-labelledby="headingAddingInteractivity"
+              data-bs-parent="#accordionLearnReact"
+            >
+              <div class="accordion-body p-0">
+                <ul class="list-unstyled ps-3 mb-0">
+                  <li><a href="#" class="d-block py-1">Responding to Events</a></li>
+                  <li><a href="#" class="d-block py-1">State: A Component's Memory</a></li>
+                  <li><a href="#" class="d-block py-1">Render and Commit</a></li>
+                  <li><a href="#" class="d-block py-1">State as a Snapshot</a></li>
+                  <li><a href="#" class="d-block py-1">Queueing a Series of State Updates</a></li>
+                  <li><a href="#" class="d-block py-1">Updating Objects in State</a></li>
+                  <li><a href="#" class="d-block py-1">Updating Arrays in State</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingManagingState">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseManagingState"
+                aria-expanded="false"
+                aria-controls="collapseManagingState"
+              >
+                Managing State
+              </button>
+            </h2>
+            <div
+              id="collapseManagingState"
+              class="accordion-collapse collapse"
+              aria-labelledby="headingManagingState"
+              data-bs-parent="#accordionLearnReact"
+            >
+              <div class="accordion-body p-0">
+                <ul class="list-unstyled ps-3 mb-0">
+                  <li><a href="#" class="d-block py-1">Reacting to Input with State</a></li>
+                  <li><a href="#" class="d-block py-1">Choosing the State Structure</a></li>
+                  <li><a href="#" class="d-block py-1">Sharing State Between Components</a></li>
+                  <li><a href="#" class="d-block py-1">Preserving and Resetting State</a></li>
+                  <li><a href="#" class="d-block py-1">Extracting State Logic into a Reducer</a></li>
+                  <li><a href="#" class="d-block py-1">Passing Data Deeply with Context</a></li>
+                  <li><a href="#" class="d-block py-1">Scaling Up with Reducer and Context</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingEscapeHatches">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseEscapeHatches"
+                aria-expanded="false"
+                aria-controls="collapseEscapeHatches"
+              >
+                Escape Hatches
+              </button>
+            </h2>
+            <div
+              id="collapseEscapeHatches"
+              class="accordion-collapse collapse"
+              aria-labelledby="headingEscapeHatches"
+              data-bs-parent="#accordionLearnReact"
+            >
+              <div class="accordion-body p-0">
+                <ul class="list-unstyled ps-3 mb-0">
+                  <li><a href="#" class="d-block py-1">Referencing Values with Refs</a></li>
+                  <li><a href="#" class="d-block py-1">Manipulating the DOM with Refs</a></li>
+                  <li><a href="#" class="d-block py-1">Synchronizing with Effect</a></li>
+                  <li><a href="#" class="d-block py-1">You Might Not Need an Effect</a></li>
+                  <li><a href="#" class="d-block py-1">Lifecycle of Reactive Effect</a></li>
+                  <li><a href="#" class="d-block py-1">Separating Events from Effects</a></li>
+                  <li><a href="#" class="d-block py-1">Removing Effect Dependencies</a></li>
+                  <li><a href="#" class="d-block py-1">Reusing Logic with Custom Hooks</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <main class="col-md-6 px-4 py-4" style="overflow-y: auto; max-height: calc(100vh - 92px);">
+        <h1>Thinking in React</h1>
+        <p>
+          React can change how you think about the designs you look at and the apps you build.
+          When you build a user interface with React, you will first break it apart into pieces
+          called components. Then, you will describe the different visual states for each of your
+          components. Finally, you will connect your components together so that the data flows
+          through them. In this tutorial, we’ll guide you through the thought process of building
+          a searchable product data table with React.
+        </p>
+
+        <h2>Start with the mockup</h2>
+        <p>Imagine that you already have a JSON API and a mockup from a designer.</p>
+        <p>The JSON API returns some data that looks like this:</p>
+        <pre><code class="json">[
+  { category: "Fruits", price: "$1", stocked: true, name: "Apple" },
+  { category: "Fruits", price: "$1", stocked: true, name: "Dragonfruit" },
+  { category: "Fruits", price: "$2", stocked: false, name: "Passionfruit" },
+  { category: "Vegetables", price: "$2", stocked: true, name: "Spinach" },
+  { category: "Vegetables", price: "$4", stocked: false, name: "Pumpkin" },
+  { category: "Vegetables", price: "$1", stocked: true, name: "Peas" }
+]</code></pre>
+        <p>The mockup looks like this:</p>
+        <div class="d-flex justify-content-center mb-4">
+          <img
+            src="https://react.dev/images/docs/s_thinking-in-react_ui.png"
+            alt="UI Mockup"
+            class="img-fluid"
+            style="max-height: 400px;"
+          />
+        </div>
+      </main>
+
+      <aside class="col-md-3 bg-light">
+        <h3>On this page</h3>
+        <ul class="list-unstyled">
+          <li><a href="#overview" class="d-block py-1">Overview</a></li>
+          <li><a href="#start_with_the_mockup" class="d-block py-1">Start with the mockup</a></li>
+          <li><a href="#step_1_break_the_ui_into_a_component_hierarchy" class="d-block py-1">Step 1: Break the UI into a component hierarchy</a></li>
+          <li><a href="#step_2_build_a_static_version_in_react" class="d-block py-1">Step 2: Build a static version in React</a></li>
+          <li><a href="#step_3_find_the_minimal_but_complete_representation_of_ui_state" class="d-block py-1">Step 3: Find the minimal but complete representation of UI state</a></li>
+          <li><a href="#step_4_identify_where_your_state_should_live" class="d-block py-1">Step 4: Identify where your state should live</a></li>
+          <li><a href="#step_5_add_inverse_data_flow" class="d-block py-1">Step 5: Add inverse data flow</a></li>
+          <li><a href="#where_to_go_from_here" class="d-block py-1">Where to go from here</a></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="bg-white border-top mt-5 py-3">
+    <div class="container d-grid gap-4" style="grid-template-columns: repeat(5, 1fr); max-width: 1200px;">
+      <div>
+        <h4 class="h6 text-secondary">Meta Open Source</h4>
+        <a href="#" class="d-block text-decoration-none"><code>Copyright © Meta Platforms, Inc</code></a>
+        <a href="#" class="d-block text-decoration-none"><code>uwu?</code></a>
+      </div>
+      <div>
+        <h4 class="h6 text-secondary">Learn React</h4>
+        <a href="#" class="d-block text-decoration-none">Quick Start</a>
+        <a href="#" class="d-block text-decoration-none">Installation</a>
+        <a href="#" class="d-block text-decoration-none">Describing the UI</a>
+        <a href="#" class="d-block text-decoration-none">Adding Interactivity</a>
+        <a href="#" class="d-block text-decoration-none">Managing State</a>
+        <a href="#" class="d-block text-decoration-none">Escape Hatches</a>
+      </div>
+      <div>
+        <h4 class="h6 text-secondary">API Reference</h4>
+        <a href="#" class="d-block text-decoration-none">React APIs</a>
+        <a href="#" class="d-block text-decoration-none">React DOM APIs</a>
+      </div>
+      <div>
+        <h4 class="h6 text-secondary">Community</h4>
+        <a href="#" class="d-block text-decoration-none">User Showcase</a>
+        <a href="#" class="d-block text-decoration-none">Join the Community</a>
+        <a href="#" class="d-block text-decoration-none">Code of Conduct</a>
+        <a href="#" class="d-block text-decoration-none">Stack Overflow</a>
+      </div>
+      <div>
+        <h4 class="h6 text-secondary">More</h4>
+        <a href="#" class="d-block text-decoration-none">Blog</a>
+        <a href="#" class="d-block text-decoration-none">React Native</a>
+        <a href="#" class="d-block text-decoration-none">Privacy</a>
+        <a href="#" class="d-block text-decoration-none">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- highlight.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>
+    hljs.highlightAll();
+
+    // Dark mode toggle
+    const toggleButton = document.getElementById("dark-mode-toggle");
+    toggleButton.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+      if (document.body.classList.contains("dark-mode")) {
+        toggleButton.textContent = "☀️";
+      } else {
+        toggleButton.textContent = "🌙";
+      }
+    });
+
+    // Dummy toggleLanguage function
+    function toggleLanguage() {
+      alert("Language toggle not implemented.");
+    }
+
+    // Filter menu function similar to your initial script (simplified for accordion)
+    function filterMenu() {
+      const input = document.getElementById("menuSearch");
+      const filter = input.value.toLowerCase();
+
+      const accordionItems = document.querySelectorAll(".accordion-item");
+      accordionItems.forEach(item => {
+        const button = item.querySelector(".accordion-button");
+        const listLinks = item.querySelectorAll("ul li a");
+        const buttonText = button.textContent.toLowerCase();
+
+        let anyVisible = false;
+        listLinks.forEach(link => {
+          if (link.textContent.toLowerCase().includes(filter)) {
+            link.parentElement.style.display = "";
+            anyVisible = true;
+          } else {
+            link.parentElement.style.display = "none";
+          }
+        });
+
+        if (buttonText.includes(filter) || anyVisible) {
+          item.style.display = "";
+          if (!button.classList.contains("collapsed")) {
+            // keep expanded
+          } else {
+            // Optionally open the item if match found
+            // new bootstrap.Collapse(button.closest('.accordion-collapse')).show();
+          }
+        } else {
+          item.style.display = "none";
+        }
+      });
+    }
+  </script>
+</body>
+</html>
