@@ -1,19 +1,18 @@
 <!DOCTYPE html>
-<html lang="sq">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fillim i Shpejtë – React</title>
+    <title>Quick Start – React</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
 </head>
 <body>
     <!-- Header -->
     <header class="main-header">
         <div class="container-fluid">
-            <div class="d-flex align-items-center justify-content-between">
-                <div class="d-flex align-items-center">
+            <div class="header-content">
+                <div class="header-left">
                     <div class="react-logo">
                         <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
                             <circle cx="16" cy="16" r="2" fill="#61dafb"/>
@@ -26,26 +25,30 @@
                 </div>
                 
                 <div class="search-container">
-                    <input type="text" class="search-input" placeholder="Kërkoni...">
+                    <input type="text" class="search-input" placeholder="Search">
+                    <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+                    </svg>
                 </div>
                 
                 <nav class="main-nav">
-                    <a href="#" class="nav-link active">Mëso</a>
-                    <a href="#" class="nav-link">Referenca</a>
-                    <a href="#" class="nav-link">Komuniteti</a>
+                    <a href="#" class="nav-link active">Learn</a>
+                    <a href="#" class="nav-link">Reference</a>
+                    <a href="#" class="nav-link">Community</a>
                     <a href="#" class="nav-link">Blog</a>
                 </nav>
                 
                 <div class="header-actions">
-                    <button class="theme-toggle" aria-label="Dark mode">
+                    <button class="theme-toggle" aria-label="Toggle dark mode">
                         <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
                             <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
                         </svg>
                     </button>
-                    <select class="language-select">
-                        <option>SQ</option>
-                        <option>EN</option>
-                    </select>
+                    <a href="https://github.com/facebook/react" class="github-link" target="_blank" aria-label="React on GitHub">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10 0C4.477 0 0 4.484 0 10.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0110 4.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.942.359.31.678.921.678 1.856 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0020 10.017C20 4.484 15.522 0 10 0z" clip-rule="evenodd"/>
+                        </svg>
+                    </a>
                 </div>
             </div>
         </div>
@@ -57,37 +60,79 @@
             <div class="sidebar-content">
                 <nav class="sidebar-nav">
                     <div class="nav-section">
-                        <h6 class="nav-section-title">FILLIM</h6>
+                        <h6 class="nav-section-title">GET STARTED</h6>
                         <ul class="nav-list">
-                            <li><a href="#quick-start" class="nav-item active">Fillim i Shpejtë</a></li>
+                            <li><a href="#quick-start" class="nav-item active">Quick Start</a></li>
                             <li><a href="#tutorial" class="nav-item">Tutorial: Tic-Tac-Toe</a></li>
-                            <li><a href="#thinking" class="nav-item">Duke Menduar në React</a></li>
+                            <li><a href="#thinking" class="nav-item">Thinking in React</a></li>
                         </ul>
                     </div>
                     
                     <div class="nav-section">
                         <ul class="nav-list">
-                            <li><a href="#installation" class="nav-item">Instalimi</a></li>
-                            <li><a href="#setup" class="nav-item">Konfigurimi</a></li>
-                            <li><a href="#compiler" class="nav-item">React Compiler</a></li>
+                            <li>
+                                <a href="#installation" class="nav-item expandable">
+                                    Installation
+                                    <svg class="expand-icon" width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+                                        <path d="M6 9L1.5 4.5L2.91 3.09L6 6.18L9.09 3.09L10.5 4.5L6 9Z"/>
+                                    </svg>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#setup" class="nav-item expandable">
+                                    Setup
+                                    <svg class="expand-icon" width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+                                        <path d="M6 9L1.5 4.5L2.91 3.09L6 6.18L9.09 3.09L10.5 4.5L6 9Z"/>
+                                    </svg>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#compiler" class="nav-item expandable">
+                                    React Compiler
+                                    <svg class="expand-icon" width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+                                        <path d="M6 9L1.5 4.5L2.91 3.09L6 6.18L9.09 3.09L10.5 4.5L6 9Z"/>
+                                    </svg>
+                                </a>
+                            </li>
                         </ul>
                     </div>
                     
                     <div class="nav-section">
-                        <h6 class="nav-section-title">MËSO REACT</h6>
+                        <h6 class="nav-section-title">LEARN REACT</h6>
                         <ul class="nav-list">
-                            <li><a href="#describing-ui" class="nav-item">Përshkrimi i UI-së</a></li>
-                            <li><a href="#interactivity" class="nav-item">Shtimi i Interaktivitetit</a></li>
-                            <li><a href="#state" class="nav-item">Menaxhimi i State-it</a></li>
+                            <li>
+                                <a href="#describing-ui" class="nav-item expandable">
+                                    Describing the UI
+                                    <svg class="expand-icon" width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+                                        <path d="M6 9L1.5 4.5L2.91 3.09L6 6.18L9.09 3.09L10.5 4.5L6 9Z"/>
+                                    </svg>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#interactivity" class="nav-item expandable">
+                                    Adding Interactivity
+                                    <svg class="expand-icon" width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+                                        <path d="M6 9L1.5 4.5L2.91 3.09L6 6.18L9.09 3.09L10.5 4.5L6 9Z"/>
+                                    </svg>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#state" class="nav-item expandable">
+                                    Managing State
+                                    <svg class="expand-icon" width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+                                        <path d="M6 9L1.5 4.5L2.91 3.09L6 6.18L9.09 3.09L10.5 4.5L6 9Z"/>
+                                    </svg>
+                                </a>
+                            </li>
                         </ul>
                     </div>
                 </nav>
                 
                 <div class="sidebar-feedback">
-                    <p>A është kjo faqe e dobishme?</p>
+                    <p>Is this page useful?</p>
                     <div class="feedback-buttons">
-                        <button class="feedback-btn" aria-label="Po">👍</button>
-                        <button class="feedback-btn" aria-label="Jo">👎</button>
+                        <button class="feedback-btn" aria-label="Yes">👍</button>
+                        <button class="feedback-btn" aria-label="No">👎</button>
                     </div>
                 </div>
             </div>
@@ -97,48 +142,62 @@
         <main class="main-content">
             <div class="content-wrapper">
                 <div class="breadcrumb">
-                    <span>Mëso React</span> › <span>Fillim i Shpejtë</span>
+                    <span>Learn React</span> › <span>Quick Start</span>
                 </div>
                 
-                <div id="quick-start">
-                    <h1>Fillim i Shpejtë</h1>
+                <div id="overview">
+                    <h1>Quick Start</h1>
                     
-                    <p class="intro">Mirë se erdhët në dokumentimin e React! Kjo faqe do t'ju japë një hyrje në 80% të koncepteve të React që do të përdorni çdo ditë.</p>
+                    <p class="intro">Welcome to the React documentation! This page will give you an introduction to 80% of the React concepts that you will use on a daily basis.</p>
                     
                     <div class="you-will-learn">
-                        <h4>Ju do të mësoni</h4>
+                        <h4>
+                            <svg class="learn-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                <path d="M12 2l3 3-7 7-3-3 1-1 2 2L11 5l1-1z"/>
+                            </svg>
+                            You will learn
+                        </h4>
                         <ul>
-                            <li>Si të krijoni dhe të ndërthurani komponentë</li>
-                            <li>Si të shtoni markup dhe stilet</li>
-                            <li>Si të shfaqni të dhëna</li>
-                            <li>Si të renderoni kushte dhe lista</li>
-                            <li>Si të përgjigjeni në ngjarje dhe të përditësoni ekranin</li>
-                            <li>Si të ndani të dhëna midis komponentëve</li>
+                            <li>How to create and nest components</li>
+                            <li>How to add markup and styles</li>
+                            <li>How to display data</li>
+                            <li>How to render conditions and lists</li>
+                            <li>How to respond to events and update the screen</li>
+                            <li>How to share data between components</li>
                         </ul>
                     </div>
                 </div>
 
-                <section id="creating-components">
-                    <h2>Krijimi dhe ndërthuarja e komponentëve</h2>
-                    <p>Aplikacionet React janë të bëra nga <em>komponentë</em>. Një komponent është një pjesë e UI-së (ndërfaqes së përdoruesit) që ka logjikën dhe pamjen e vet. Një komponent mund të jetë i vogël sa një buton, ose i madh sa një faqe e tërë.</p>
+                <section id="creating-and-nesting-components">
+                    <h2>Creating and nesting components</h2>
+                    <p>React apps are made out of <em>components</em>. A component is a piece of the UI (user interface) that has its own logic and appearance. A component can be as small as a button, or as large as an entire page.</p>
                     
-                    <p>Komponentët React janë funksione JavaScript që kthejnë markup:</p>
+                    <p>React components are JavaScript functions that return markup:</p>
                     
                     <div class="code-example">
+                        <div class="code-header">
+                            <span class="code-label">App.js</span>
+                            <button class="copy-button" aria-label="Copy code">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2H9v1h2a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+                                    <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+                                </svg>
+                            </button>
+                        </div>
                         <pre><code class="language-javascript">function MyButton() {
   return (
-    &lt;button&gt;Unë jam një buton&lt;/button&gt;
+    &lt;button&gt;I'm a button&lt;/button&gt;
   );
 }</code></pre>
                     </div>
                     
-                    <p>Tani që keni deklaruar <code>MyButton</code>, mund ta ndërthuani atë në një komponent tjetër:</p>
+                    <p>Now that you've declared <code>MyButton</code>, you can nest it into another component:</p>
                     
                     <div class="code-example">
                         <pre><code class="language-javascript">export default function MyApp() {
   return (
     &lt;div&gt;
-      &lt;h1&gt;Mirë se erdhët në aplikacionin tim&lt;/h1&gt;
+      &lt;h1&gt;Welcome to my app&lt;/h1&gt;
       &lt;MyButton /&gt;
     &lt;/div&gt;
   );
@@ -146,49 +205,60 @@
                     </div>
                     
                     <div class="note">
-                        <p><strong>Vini re</strong> që <code>&lt;MyButton /&gt;</code> fillon me një shkronjë të madhe. Kështu e dini që është një komponent React. Emrat e komponentëve React duhet të fillojnë gjithmonë me një shkronjë të madhe, ndërkohë që etiketat HTML duhet të jenë me shkronja të vogla.</p>
+                        <div class="note-icon">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>
+                            </svg>
+                        </div>
+                        <div class="note-content">
+                            <p><strong>Note</strong> that <code>&lt;MyButton /&gt;</code> starts with a capital letter. That's how you know it's a React component. React component names must always start with a capital letter, while HTML tags must be lowercase.</p>
+                        </div>
                     </div>
                 </section>
 
-                <section id="jsx">
-                    <h2>Shkrimi i markup-it me JSX</h2>
-                    <p>Sintaksa e markup-it që pamë më sipër quhet <em>JSX</em>. Ajo është opsionale, por shumica e projekteve React e përdorin JSX për lehtësinë e saj. Të gjitha <a href="#" target="_blank">mjetet që rekomandojmë për zhvillimin lokal</a> e mbështesin JSX-in jashtë kutisë.</p>
+                <section id="writing-markup-with-jsx">
+                    <h2>Writing markup with JSX</h2>
+                    <p>The markup syntax you've seen above is called <em>JSX</em>. It is optional, but most React projects use JSX for its convenience. All of the <a href="#" target="_blank">tools we recommend for local development</a> support JSX out of the box.</p>
                     
-                    <p>JSX është më strikte se HTML. Ju duhet të mbyllni etiketat si <code>&lt;br /&gt;</code>. Komponenti juaj gjithashtu nuk mund të kthejë shumë elemente JSX. Ju duhet t'i mbështillni ato në një prind të vetëm, si <code>&lt;div&gt;...&lt;/div&gt;</code> ose një mbështjellës i zbrazët <code>&lt;&gt;...&lt;/&gt;</code>:</p>
+                    <p>JSX is stricter than HTML. You have to close tags like <code>&lt;br /&gt;</code>. Your component also can't return multiple JSX tags. You have to wrap them into a shared parent, like a <code>&lt;div&gt;...&lt;/div&gt;</code> or an empty <code>&lt;&gt;...&lt;/&gt;</code> wrapper:</p>
                     
                     <div class="code-example">
                         <pre><code class="language-javascript">function AboutPage() {
   return (
     &lt;&gt;
-      &lt;h1&gt;Rreth&lt;/h1&gt;
-      &lt;p&gt;Përshëndetje aty.&lt;br /&gt;Si jeni?&lt;/p&gt;
+      &lt;h1&gt;About&lt;/h1&gt;
+      &lt;p&gt;Hello there.&lt;br /&gt;How do you do?&lt;/p&gt;
     &lt;/&gt;
   );
 }</code></pre>
                     </div>
+                    
+                    <p>If you have a lot of HTML to port to JSX, you can use an <a href="#" target="_blank">online converter</a>.</p>
                 </section>
 
-                <section id="styles">
-                    <h2>Shtimi i stileve</h2>
-                    <p>Në React, ju specifikoni një klasë CSS me <code>className</code>. Ajo punon njësoj si atributi <code>class</code> i HTML-së:</p>
+                <section id="adding-styles">
+                    <h2>Adding styles</h2>
+                    <p>In React, you specify a CSS class with <code>className</code>. It works the same way as the HTML <code>class</code> attribute:</p>
                     
                     <div class="code-example">
                         <pre><code class="language-javascript">&lt;img className="avatar" /&gt;</code></pre>
                     </div>
                     
-                    <p>Pastaj shkruani rregullat CSS për të në një file të veçantë CSS:</p>
+                    <p>Then you write the CSS rules for it in a separate CSS file:</p>
                     
                     <div class="code-example">
-                        <pre><code class="language-css">/* Në CSS file-in tuaj */
+                        <pre><code class="language-css">/* In your CSS */
 .avatar {
   border-radius: 50%;
 }</code></pre>
                     </div>
+                    
+                    <p>React does not prescribe how you add CSS files. In the simplest case, you'll add a <code>&lt;link&gt;</code> tag to your HTML. If you use a build tool or a framework, consult its documentation to learn how to add a CSS file to your project.</p>
                 </section>
 
                 <section id="displaying-data">
-                    <h2>Shfaqja e të dhënave</h2>
-                    <p>JSX ju lejon të vendosni markup brenda JavaScript-it. Kllapat kaçurrelë ju lejojnë t'i "ktheheni" JavaScript-it ashtu që mund të vendosni një variabël nga kodi juaj dhe ta shfaqni atë për përdoruesit. Për shembull, kjo do të shfaqë <code>user.name</code>:</p>
+                    <h2>Displaying data</h2>
+                    <p>JSX lets you put markup into JavaScript. Curly braces let you "escape back" into JavaScript so that you can embed some variable from your code and display it to the user. For example, this will display <code>user.name</code>:</p>
                     
                     <div class="code-example">
                         <pre><code class="language-javascript">return (
@@ -196,19 +266,59 @@
 );</code></pre>
                     </div>
                     
-                    <p>Ju gjithashtu mund t'i "ktheheni" JavaScript-it nga atributet JSX, por ju duhet të përdorni kllapa kaçurrelë <em>në vend të</em> thonjëzave. Për shembull, <code>className="avatar"</code> kalon string-un <code>"avatar"</code> si klasë CSS, por <code>src={user.imageUrl}</code> lexon vlerën e variablit JavaScript <code>user.imageUrl</code>, dhe pastaj kalon atë vlerë si atribut <code>src</code>:</p>
+                    <p>You can also "escape into JavaScript" from JSX attributes, but you have to use curly braces <em>instead of</em> quotes. For example, <code>className="avatar"</code> passes the <code>"avatar"</code> string as the CSS class, but <code>src={user.imageUrl}</code> reads the JavaScript <code>user.imageUrl</code> variable value, and then passes that value as the <code>src</code> attribute:</p>
+                    
+                    <div class="code-example">
+                        <pre><code class="language-javascript">return (
+  &lt;img
+    className="avatar"
+    src={user.imageUrl}
+  /&gt;
+);</code></pre>
+                    </div>
+                    
+                    <p>You can put more complex expressions inside the JSX curly braces too, for example, <a href="#" target="_blank">string concatenation</a>:</p>
                     
                     <div class="interactive-example">
-                        <h4>Shembull interaktiv:</h4>
+                        <h4>Interactive Example:</h4>
                         <div class="example-output" id="profile-example">
                             <!-- Profile will be rendered here by JavaScript -->
                         </div>
+                        <div class="code-tabs">
+                            <div class="code-tab active">App.js</div>
+                        </div>
+                        <div class="code-example">
+                            <pre><code class="language-javascript">const user = {
+  name: 'Hedy Lamarr',
+  imageUrl: 'https://i.imgur.com/yXOvdOSs.jpg',
+  imageSize: 90,
+};
+
+export default function Profile() {
+  return (
+    &lt;&gt;
+      &lt;h1&gt;{user.name}&lt;/h1&gt;
+      &lt;img
+        className="avatar"
+        src={user.imageUrl}
+        alt={'Photo of ' + user.name}
+        style={{
+          width: user.imageSize,
+          height: user.imageSize
+        }}
+      /&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+                        </div>
                     </div>
+                    
+                    <p>In the above example, <code>style={{}}</code> is not a special syntax, but a regular <code>{}</code> object inside the <code>style={ }</code> JSX curly braces. You can use the <code>style</code> attribute when your styles depend on JavaScript variables.</p>
                 </section>
 
                 <section id="conditional-rendering">
-                    <h2>Renderimi i kushtuar</h2>
-                    <p>Në React, nuk ka sintaksë të posaçme për të shkruar kushte. Në vend të kësaj, ju do të përdorni të njëjtat teknika që përdorni kur shkruani kod të rregullt JavaScript. Për shembull, mund të përdorni një deklaratë <code>if</code> për të përfshirë JSX në mënyrë të kushtuar:</p>
+                    <h2>Conditional rendering</h2>
+                    <p>In React, there is no special syntax for writing conditions. Instead, you'll use the same techniques as you use when writing regular JavaScript code. For example, you can use an <code>if</code> statement to conditionally include JSX:</p>
                     
                     <div class="code-example">
                         <pre><code class="language-javascript">let content;
@@ -223,107 +333,317 @@ return (
   &lt;/div&gt;
 );</code></pre>
                     </div>
+                    
+                    <p>If you prefer more compact code, you can use the <a href="#" target="_blank">conditional <code>?</code> operator</a>. Unlike <code>if</code>, it works inside JSX:</p>
+                    
+                    <div class="code-example">
+                        <pre><code class="language-javascript">&lt;div&gt;
+  {isLoggedIn ? (
+    &lt;AdminPanel /&gt;
+  ) : (
+    &lt;LoginForm /&gt;
+  )}
+&lt;/div&gt;</code></pre>
+                    </div>
+                    
+                    <p>When you don't need the <code>else</code> branch, you can also use a shorter <a href="#" target="_blank">logical <code>&&</code> syntax</a>:</p>
+                    
+                    <div class="code-example">
+                        <pre><code class="language-javascript">&lt;div&gt;
+  {isLoggedIn && &lt;AdminPanel /&gt;}
+&lt;/div&gt;</code></pre>
+                    </div>
+                    
+                    <p>All of these approaches also work for conditionally specifying attributes. If you're unfamiliar with some of this JavaScript syntax, you can start by always using <code>if...else</code>.</p>
                 </section>
 
                 <section id="rendering-lists">
-                    <h2>Renderimi i listave</h2>
-                    <p>Ju do të mbështeteni në funksione JavaScript si <code>for</code> loop dhe <code>array map()</code> funksionin për të renderuar lista të komponentëve.</p>
+                    <h2>Rendering lists</h2>
+                    <p>You will rely on JavaScript features like <a href="#" target="_blank"><code>for</code> loop</a> and the <a href="#" target="_blank">array <code>map()</code> function</a> to render lists of components.</p>
                     
-                    <p>Për shembull, le të themi se keni një array të produkteve:</p>
+                    <p>For example, let's say you have an array of products:</p>
                     
                     <div class="code-example">
                         <pre><code class="language-javascript">const products = [
-  { title: 'Lakër', isFruit: false, id: 1 },
-  { title: 'Hudhër', isFruit: false, id: 2 },
-  { title: 'Mollë', isFruit: true, id: 3 },
+  { title: 'Cabbage', isFruit: false, id: 1 },
+  { title: 'Garlic', isFruit: false, id: 2 },
+  { title: 'Apple', isFruit: true, id: 3 },
 ];</code></pre>
                     </div>
                     
-                    <p>Brenda komponentit tuaj, përdorni funksionin <code>map()</code> për t'i transformuar array-in e produkteve në një array të elementeve <code>&lt;li&gt;</code>:</p>
+                    <p>Inside your component, use the <code>map()</code> function to transform an array of products into an array of <code>&lt;li&gt;</code> items:</p>
                     
                     <div class="interactive-example">
-                        <h4>Shembull interaktiv - Lista e blerjeve:</h4>
+                        <h4>Interactive Example:</h4>
                         <div class="example-output" id="shopping-list-example">
                             <!-- Shopping list will be rendered here by JavaScript -->
                         </div>
+                        <div class="code-tabs">
+                            <div class="code-tab active">App.js</div>
+                        </div>
+                        <div class="code-example">
+                            <pre><code class="language-javascript">const products = [
+  { title: 'Cabbage', isFruit: false, id: 1 },
+  { title: 'Garlic', isFruit: false, id: 2 },
+  { title: 'Apple', isFruit: true, id: 3 },
+];
+
+export default function ShoppingList() {
+  const listItems = products.map(product =&gt;
+    &lt;li
+      key={product.id}
+      style={{
+        color: product.isFruit ? 'magenta' : 'darkgreen'
+      }}
+    &gt;
+      {product.title}
+    &lt;/li&gt;
+  );
+
+  return &lt;ul&gt;{listItems}&lt;/ul&gt;;
+}</code></pre>
+                        </div>
                     </div>
+                    
+                    <p>Notice how <code>&lt;li&gt;</code> has a <code>key</code> attribute. For each item in a list, you should pass a string or a number that uniquely identifies that item among its siblings. Usually, a key should be coming from your data, such as a database ID. React uses your keys to know what happened if you later insert, delete, or reorder the items.</p>
                 </section>
 
                 <section id="responding-to-events">
-                    <h2>Përgjigja ndaj ngjarjeve</h2>
-                    <p>Ju mund të përgjigeni ndaj ngjarjeve duke deklaruar <em>funksione për trajtimin e ngjarjeve</em> brenda komponentëve tuaj:</p>
+                    <h2>Responding to events</h2>
+                    <p>You can respond to events by declaring <em>event handler</em> functions inside your components:</p>
                     
                     <div class="code-example">
                         <pre><code class="language-javascript">function MyButton() {
   function handleClick() {
-    alert('Më klikuat!');
+    alert('You clicked me!');
   }
 
   return (
     &lt;button onClick={handleClick}&gt;
-      Klikoni mua
+      Click me
     &lt;/button&gt;
   );
 }</code></pre>
                     </div>
                     
+                    <p>Notice how <code>onClick={handleClick}</code> has no parentheses at the end! Do not <em>call</em> the event handler function: you only need to <em>pass it down</em>. React will call your event handler when the user clicks the button.</p>
+                    
                     <div class="interactive-example">
-                        <h4>Shembull interaktiv:</h4>
-                        <button class="btn btn--primary" id="alert-button">Klikoni mua</button>
+                        <h4>Interactive Example:</h4>
+                        <div class="example-output">
+                            <button class="btn btn--primary" id="alert-button">Click me</button>
+                        </div>
                     </div>
                 </section>
 
-                <section id="updating-screen">
-                    <h2>Përditësimi i ekranit</h2>
-                    <p>Shpesh, ju do të doni që komponenti juaj të "mbajë mend" disa informacione dhe t'i shfaqë ato. Për shembull, ndoshta doni të numëroni sa herë është klikuar një buton. Për të bërë këtë, shtoni <em>state</em> në komponentin tuaj.</p>
+                <section id="updating-the-screen">
+                    <h2>Updating the screen</h2>
+                    <p>Often, you'll want your component to "remember" some information and display it. For example, maybe you want to count the number of times a button is clicked. To do this, add <em>state</em> to your component.</p>
                     
-                    <p>Së pari, importoni <code>useState</code> nga React:</p>
+                    <p>First, import <code>useState</code> from React:</p>
                     
                     <div class="code-example">
                         <pre><code class="language-javascript">import { useState } from 'react';</code></pre>
                     </div>
                     
-                    <p>Tani mund të deklaroni një <em>variabël state</em> brenda komponentit tuaj:</p>
+                    <p>Now you can declare a <em>state variable</em> inside your component:</p>
+                    
+                    <div class="code-example">
+                        <pre><code class="language-javascript">function MyButton() {
+  const [count, setCount] = useState(0);
+  // ...</code></pre>
+                    </div>
+                    
+                    <p>You'll get two things from <code>useState</code>: the current state (<code>count</code>), and the function that lets you update it (<code>setCount</code>). You can give them any names, but the convention is to write <code>[something, setSomething]</code>.</p>
+                    
+                    <p>The first time the button is displayed, <code>count</code> will be <code>0</code> because you passed <code>0</code> to <code>useState()</code>. When you want to change state, call <code>setCount()</code> and pass the new value to it. Clicking this button will increment the counter:</p>
                     
                     <div class="interactive-example">
-                        <h4>Shembull interaktiv - Numëruesi:</h4>
-                        <div class="counter-example">
-                            <p>Ju keni klikuar <span id="count1">0</span> herë</p>
-                            <button class="btn btn--primary" id="counter-btn1">Klikoni mua</button>
+                        <h4>Interactive Example:</h4>
+                        <div class="example-output">
+                            <div class="counter-example">
+                                <p>You clicked <span id="count1">0</span> times</p>
+                                <button class="btn btn--primary" id="counter-btn1">Click me</button>
+                            </div>
+                        </div>
+                        <div class="code-tabs">
+                            <div class="code-tab active">App.js</div>
+                        </div>
+                        <div class="code-example">
+                            <pre><code class="language-javascript">import { useState } from 'react';
+
+export default function MyButton() {
+  const [count, setCount] = useState(0);
+
+  function handleClick() {
+    setCount(count + 1);
+  }
+
+  return (
+    &lt;button onClick={handleClick}&gt;
+      Clicked {count} times
+    &lt;/button&gt;
+  );
+}</code></pre>
                         </div>
                     </div>
-                </section>
-
-                <section id="hooks">
-                    <h2>Duke përdorur Hook-et</h2>
-                    <p>Funksionet që fillojnë me <code>use</code> quhen <em>Hooks</em>. <code>useState</code> është një Hook i integruar i ofruar nga React. Ju mund të gjeni Hooks të tjerë të integruar në <a href="#" target="_blank">referencën e API-së</a>. Ju gjithashtu mund të shkruani Hooks tuajat duke kombinuar ato ekzistues.</p>
                     
-                    <p>Hooks janë më restriktues se funksionet e tjera. Ju mund t'i <em>thirrni</em> Hook-et vetëm në krye të komponentëve tuaj (ose Hook-eve të tjerë). Nëse doni të përdorni <code>useState</code> në një kusht ose një loop, nxirrni një komponent të ri dhe vendoseni atë atje.</p>
-                </section>
-
-                <section id="sharing-data">
-                    <h2>Ndarja e të dhënave midis komponentëve</h2>
-                    <p>Në shembullin e mëparshëm, çdo <code>MyButton</code> kishte <code>count</code>-in e tij të pavarur, dhe kur çdo buton u klik, vetëm <code>count</code>-i për butonin që u klik ndryshoi:</p>
-                    
-                    <p>Megjithatë, shpesh ju do të keni nevojë që komponentët <em>të ndajnë të dhëna dhe të përditësohen gjithmonë së bashku</em>.</p>
-                    
-                    <p>Për ta bërë që të dy komponentët <code>MyButton</code> të shfaqin të njëjtin <code>count</code> dhe të përditësohen së bashku, ju duhet të zhvendosni state-in nga butonat individualë "lart" tek komponenti prind që i përmban të gjithë ata.</p>
+                    <p>If you render the same component multiple times, each will get its own state. Click each button separately:</p>
                     
                     <div class="interactive-example">
-                        <h4>Shembull interaktiv - Numëruesi i ndarë:</h4>
-                        <div class="shared-counter-example">
-                            <p>Numëruesi: <span id="shared-count">0</span></p>
-                            <button class="btn btn--primary shared-counter-btn">Butoni 1</button>
-                            <button class="btn btn--primary shared-counter-btn">Butoni 2</button>
+                        <h4>Interactive Example:</h4>
+                        <div class="example-output">
+                            <div class="multiple-counters">
+                                <div class="counter-pair">
+                                    <p>Counter 1: <span id="counter1-count">0</span></p>
+                                    <button class="btn btn--primary individual-counter" data-counter="1">Click me</button>
+                                </div>
+                                <div class="counter-pair">
+                                    <p>Counter 2: <span id="counter2-count">0</span></p>
+                                    <button class="btn btn--primary individual-counter" data-counter="2">Click me</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
+                    
+                    <p>Notice how each button "remembers" its own <code>count</code> state and doesn't affect other buttons.</p>
+                </section>
+
+                <section id="using-hooks">
+                    <h2>Using Hooks</h2>
+                    <p>Functions starting with <code>use</code> are called <em>Hooks</em>. <code>useState</code> is a built-in Hook provided by React. You can find other built-in Hooks in the <a href="#" target="_blank">API reference</a>. You can also write your own Hooks by combining the existing ones.</p>
+                    
+                    <p>Hooks are more restrictive than other functions. You can only call Hooks <em>at the top</em> of your components (or other Hooks). If you want to use <code>useState</code> in a condition or a loop, extract a new component and put it there.</p>
+                </section>
+
+                <section id="sharing-data-between-components">
+                    <h2>Sharing data between components</h2>
+                    <p>In the previous example, each <code>MyButton</code> had its own independent <code>count</code>, and when each button was clicked, only the <code>count</code> for the button clicked changed:</p>
+                    
+                    <div class="diagram">
+                        <div class="diagram-content">
+                            <p><em>Initially, each MyButton's count state is 0</em></p>
+                            <div class="component-diagram">
+                                <div class="component-box">MyApp</div>
+                                <div class="component-children">
+                                    <div class="component-box">MyButton (count: 0)</div>
+                                    <div class="component-box">MyButton (count: 0)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p>However, often you'll need components to <em>share data and always update together</em>.</p>
+                    
+                    <p>To make both <code>MyButton</code> components display the same <code>count</code> and update together, you need to move the state from the individual buttons "upwards" to the closest component containing all of them.</p>
+                    
+                    <p>In this example, it is <code>MyApp</code>:</p>
+                    
+                    <div class="diagram">
+                        <div class="diagram-content">
+                            <p><em>Now clicking either button will change the count state in MyApp</em></p>
+                            <div class="component-diagram">
+                                <div class="component-box highlighted">MyApp (count: 1)</div>
+                                <div class="component-children">
+                                    <div class="component-box">MyButton</div>
+                                    <div class="component-box">MyButton</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p>Now when you click either button, the <code>count</code> in <code>MyApp</code> will change, which will change both of the counts in <code>MyButton</code>. Here's how you can express this in code.</p>
+                    
+                    <p>First, <em>move the state up</em> from <code>MyButton</code> into <code>MyApp</code>:</p>
+                    
+                    <div class="code-example">
+                        <pre><code class="language-javascript">export default function MyApp() {
+  const [count, setCount] = useState(0);
+
+  function handleClick() {
+    setCount(count + 1);
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Counters that update separately&lt;/h1&gt;
+      &lt;MyButton /&gt;
+      &lt;MyButton /&gt;
+      {/* ... */}
+    &lt;/div&gt;
+  );
+}</code></pre>
+                    </div>
+                    
+                    <p>Then, <em>pass the state down</em> from <code>MyApp</code> to each <code>MyButton</code>, together with the shared click handler. You can pass information to <code>MyButton</code> using the JSX curly braces, just like you previously did with built-in tags like <code>&lt;img&gt;</code>:</p>
+                    
+                    <div class="interactive-example">
+                        <h4>Interactive Example:</h4>
+                        <div class="example-output">
+                            <div class="shared-counter-example">
+                                <h3>Counters that update together</h3>
+                                <p>Count: <span id="shared-count">0</span></p>
+                                <div class="shared-buttons">
+                                    <button class="btn btn--primary shared-counter-btn">Button 1</button>
+                                    <button class="btn btn--primary shared-counter-btn">Button 2</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="code-tabs">
+                            <div class="code-tab active">App.js</div>
+                        </div>
+                        <div class="code-example">
+                            <pre><code class="language-javascript">import { useState } from 'react';
+
+export default function MyApp() {
+  const [count, setCount] = useState(0);
+
+  function handleClick() {
+    setCount(count + 1);
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Counters that update together&lt;/h1&gt;
+      &lt;MyButton count={count} onClick={handleClick} /&gt;
+      &lt;MyButton count={count} onClick={handleClick} /&gt;
+    &lt;/div&gt;
+  );
+}
+
+function MyButton({ count, onClick }) {
+  return (
+    &lt;button onClick={onClick}&gt;
+      Clicked {count} times
+    &lt;/button&gt;
+  );
+}</code></pre>
+                        </div>
+                    </div>
+                    
+                    <p>The information you pass down like this is called <em>props</em>. Now the <code>MyApp</code> component contains the <code>count</code> state and the <code>handleClick</code> event handler, and <em>passes both of them down as props</em> to each of the buttons.</p>
+                    
+                    <p>This is called "lifting state up". By moving state up, you've shared it between components.</p>
                 </section>
 
                 <section id="next-steps">
-                    <h2>Hapat e ardhshëm</h2>
-                    <p>Tani e dini bazat e si të shkruani kod React!</p>
+                    <h2>Next Steps</h2>
+                    <p>By now, you know the basics of how to write React code!</p>
                     
-                    <p>Shikoni <a href="#" target="_blank">Tutorial-in</a> për t'i vënë në praktikë dhe të ndërtoni aplikacionin tuaj të parë React.</p>
+                    <p>Check out the <a href="#" target="_blank">Tutorial</a> to put them into practice and build your first mini-app with React.</p>
+                    
+                    <div class="next-steps-grid">
+                        <div class="next-step-card">
+                            <h4>Tutorial: Tic-Tac-Toe</h4>
+                            <p>Build a small game while learning React fundamentals.</p>
+                            <a href="#" class="btn btn--outline">Start Tutorial</a>
+                        </div>
+                        <div class="next-step-card">
+                            <h4>Thinking in React</h4>
+                            <p>Learn the mental model behind React development.</p>
+                            <a href="#" class="btn btn--outline">Read Guide</a>
+                        </div>
+                    </div>
                 </section>
             </div>
         </main>
@@ -331,19 +651,20 @@ return (
         <!-- Right Sidebar -->
         <aside class="right-sidebar">
             <div class="toc">
-                <h6>NË KËTË FAQE</h6>
+                <h6>ON THIS PAGE</h6>
                 <ul class="toc-list">
-                    <li><a href="#creating-components">Krijimi dhe ndërthuarja e komponentëve</a></li>
-                    <li><a href="#jsx">Shkrimi i markup-it me JSX</a></li>
-                    <li><a href="#styles">Shtimi i stileve</a></li>
-                    <li><a href="#displaying-data">Shfaqja e të dhënave</a></li>
-                    <li><a href="#conditional-rendering">Renderimi i kushtuar</a></li>
-                    <li><a href="#rendering-lists">Renderimi i listave</a></li>
-                    <li><a href="#responding-to-events">Përgjigja ndaj ngjarjeve</a></li>
-                    <li><a href="#updating-screen">Përditësimi i ekranit</a></li>
-                    <li><a href="#hooks">Duke përdorur Hook-et</a></li>
-                    <li><a href="#sharing-data">Ndarja e të dhënave midis komponentëve</a></li>
-                    <li><a href="#next-steps">Hapat e ardhshëm</a></li>
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#creating-and-nesting-components">Creating and nesting components</a></li>
+                    <li><a href="#writing-markup-with-jsx">Writing markup with JSX</a></li>
+                    <li><a href="#adding-styles">Adding styles</a></li>
+                    <li><a href="#displaying-data">Displaying data</a></li>
+                    <li><a href="#conditional-rendering">Conditional rendering</a></li>
+                    <li><a href="#rendering-lists">Rendering lists</a></li>
+                    <li><a href="#responding-to-events">Responding to events</a></li>
+                    <li><a href="#updating-the-screen">Updating the screen</a></li>
+                    <li><a href="#using-hooks">Using Hooks</a></li>
+                    <li><a href="#sharing-data-between-components">Sharing data between components</a></li>
+                    <li><a href="#next-steps">Next Steps</a></li>
                 </ul>
             </div>
         </aside>
